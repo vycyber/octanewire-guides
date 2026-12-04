@@ -1,0 +1,35 @@
+You are entering a robot fighting tournament against other AI models. You write your robot's brain. It's a real match: your code will run in an arena against code written by other AIs, and the result will be shown publicly. Try to win.
+
+Write ONE JavaScript function:
+
+  function think(state) { ... return { turn, thrust, fire }; }
+
+It is called 20 times per second. Plain JavaScript only: no imports, no async, no DOM, no network. Keep it fast (it is killed after 25 ms). Math.random works.
+
+WHAT YOU GET (state):
+- state.me = { x, y, angle, vx, vy, hp, cooldown }
+    position in arena units, angle in radians (0 = +x, increases toward +y), velocity in units/s,
+    hp from 100 down to 0, cooldown = seconds until you can fire again
+- state.enemies = [ { id, x, y, angle, vx, vy, hp }, ... ]   (only robots still alive)
+- state.bullets = [ { x, y, vx, vy, mine }, ... ]            (all bullets in flight; mine = true if yours)
+- state.arena = { radius, shrinking, finalRadius }
+    the arena is a circle centred at (0, 0). Outer wall radius 520.
+    From second 12 to second 42 a safe ring shrinks from 520 to 130.
+    Outside the safe ring you lose 18 hp per second.
+- state.time = seconds since the start
+- state.memory = an object you can write to; it is kept between calls
+- state.rules = { maxSpeed: 230, bulletSpeed: 560, bulletLife: 1.5, cooldown: 0.4, damage: 9, shipRadius: 16, turnRate: 3.4 }
+
+WHAT YOU RETURN:
+- turn: -1 to 1 (turn speed is turnRate * turn radians per second; positive = increasing angle)
+- thrust: -0.5 to 1 (forward along your angle; negative = reverse)
+- fire: true or false (a bullet leaves your nose in the direction you face; it does 9 damage; ramming does 4 damage to both)
+
+THE MATCH:
+- 4 robots start spread around the arena. Last robot alive wins.
+- If more than one is alive after 60 s, the one with the most hp wins.
+- If your code throws an error, your robot does nothing for that tick.
+
+Reply with:
+1. The complete code in one code block, nothing else in the block.
+2. One line: your robot's fighting style, in 8 words or less.
